@@ -10,10 +10,12 @@ git clone --recurse-submodules https://github.com/P1N2O/delta_kernel_xiaomi_sm82
 
 ### Build Kernel
 ```bash
-./build.sh --device=alioth
+./build.sh --device=alioth --clean
 ```
-`--device` argument accepts 'alioth' or 'apollo'
-`--clean` optional argument to clean `out` dir before compiling
-The build script automatically downloads clang is not found on the system and compiles the kernel.
+`--device` argument accepts `alioth` or `apollo`
+
+`--clean` argument can be passed to clean `out` dir before compiling.
+
+**Note:** The build script automatically downloads [WeebX Clang](https://github.com/XSans0/WeebX-Clang) if Clang isn't found in `../prebuilts/clang` dir.
 
 On successful build, a flashable zip is generated in the kernel root dir.
